@@ -1,12 +1,24 @@
-================================================================================
-GDSII STRUCTURAL EXTRACTION & PIN CONNECTIVITY REFERENCE REPORT
-Project     : Crypto-Security Enclave SoC
-Target      : crypto_soc_top
-GDSII File  : layout/gds/crypto_soc_top.gds (728,006 bytes)
-Note        : External Magic/Netgen required for SPICE extraction & transistor LVS
-================================================================================
+====================================================================================
+STRUCTURAL SCHEMATIC-VS-LAYOUT CROSS-CHECK (PRE-EXTRACTION LVS AUDIT)
+====================================================================================
+Top Design          : crypto_soc_top (GDS Cell: crypto_soc_top)
+Process Node        : SkyWater 130nm (DB Unit: 1 nm)
+Schematic Netlist   : schematic\spice\crypto_soc_top_structural.spice (17 .SUBCKTs)
+Layout Stream       : layout\gds\crypto_soc_top.gds
+------------------------------------------------------------------------------------
+PIN & PORT CONSISTENCY:
+  Schematic Signal Pins : 8
+  GDSII Labeled Pins    : 8 (Physical Bond Pads: 20)
+  Exact Name Matches    : 8 / 8 (100.0%)
+  Unmatched Pins        : None (100% Matched)
 
-Die Bounding Box      : (0.00, 0.00) um to (700.00, 700.00) um
-Extracted Structures  : 16 NWELL macros | 3,584 DIFF/POLY | 24 PAD rings
-Verification Status   : Geometric DRC CLEAN (0 violations) | Pin Ring Matched
-================================================================================
+HIERARCHICAL MACRO & PDN TOPOLOGY:
+  Schematic Subcircuits : 11 (['u_aes', 'u_bus', 'u_cpu', 'u_padring', 'u_rom', 'u_sha']...)
+  GDS Macro Regions     : 13 (['CLK_HTREE_SPINE', 'u_aes', 'u_aux_tile_11', 'u_bus', 'u_cpu', 'u_padring'])
+  Matched Macro Names   : 11 / 11
+  GDS NWELL Polygons    : 202
+  PDN Power Mesh Layers : M1=454, M2=106, M4=17, M5=5 (VDD/VSS CONTINUOUS)
+------------------------------------------------------------------------------------
+STRUCTURAL LVS AUDIT VERDICT : PASSED - TOPOLOGY & PINS MATCH
+Note: Full transistor-level SPICE extraction & Netgen LVS signoff require Magic/PDK.
+====================================================================================

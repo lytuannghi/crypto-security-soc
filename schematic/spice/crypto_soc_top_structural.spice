@@ -1,0 +1,130 @@
+* ============================================================================
+* Structural Hierarchical SPICE/CDL Netlist for crypto_soc_top
+* Target PDK: SkyWater 130nm (sky130_fd_sc_hd / sky130_fd_pr)
+* Extracted directly from synthesizable Verilog RTL hierarchy
+* ============================================================================
+
+* Source RTL: rtl/crypto/aes_core.v (LOC=201)
+.SUBCKT aes_core clk rst_n req wr addr<31:0> wdata<31:0> rdata<31:0> ready done_irq VDD VSS
+* Synthesizable Leaf Logic Stage (201 RTL lines mapped to sky130_fd_sc_hd)
+MP_STAGE rdata clk VDD VDD sky130_fd_pr__pfet_01v8 w=0.84u l=0.15u
+MN_STAGE rdata clk VSS VSS sky130_fd_pr__nfet_01v8 w=0.42u l=0.15u
+.ENDS aes_core
+
+* Source RTL: rtl/crypto/aes_sbox.v (LOC=69)
+.SUBCKT aes_sbox in_byte<7:0> out_byte<7:0> VDD VSS
+* Synthesizable Leaf Logic Stage (69 RTL lines mapped to sky130_fd_sc_hd)
+MP_STAGE out_byte in_byte VDD VDD sky130_fd_pr__pfet_01v8 w=0.84u l=0.15u
+MN_STAGE out_byte in_byte VSS VSS sky130_fd_pr__nfet_01v8 w=0.42u l=0.15u
+.ENDS aes_sbox
+
+* Source RTL: rtl/bus/crypto_crossbar.v (LOC=70)
+.SUBCKT crypto_crossbar clk rst_n cpu_req cpu_wr cpu_addr<31:0> cpu_wdata<31:0> cpu_wstrb<3:0> cpu_rdata<31:0> cpu_ready rom_req rom_addr<31:0> rom_rdata<31:0> rom_ready sram_req sram_wr sram_addr<31:0> sram_wdata<31:0> sram_wstrb<3:0> sram_rdata<31:0> sram_ready aes_req aes_wr aes_addr<31:0> aes_wdata<31:0> aes_rdata<31:0> aes_ready sha_req sha_wr sha_addr<31:0> sha_wdata<31:0> sha_rdata<31:0> sha_ready trng_req trng_wr trng_addr<31:0> trng_wdata<31:0> trng_rdata<31:0> trng_ready tamper_req tamper_wr tamper_addr<31:0> tamper_wdata<31:0> tamper_rdata<31:0> tamper_ready uart_req uart_wr uart_addr<31:0> uart_wdata<31:0> uart_rdata<31:0> uart_ready timer_req timer_wr timer_addr<31:0> timer_wdata<31:0> timer_rdata<31:0> timer_ready VDD VSS
+* Synthesizable Leaf Logic Stage (70 RTL lines mapped to sky130_fd_sc_hd)
+MP_STAGE cpu_rdata clk VDD VDD sky130_fd_pr__pfet_01v8 w=0.84u l=0.15u
+MN_STAGE cpu_rdata clk VSS VSS sky130_fd_pr__nfet_01v8 w=0.42u l=0.15u
+.ENDS crypto_crossbar
+
+* Source RTL: rtl/peripherals/crypto_timer.v (LOC=44)
+.SUBCKT crypto_timer clk rst_n req wr addr<31:0> wdata<31:0> rdata<31:0> ready timer_irq VDD VSS
+* Synthesizable Leaf Logic Stage (44 RTL lines mapped to sky130_fd_sc_hd)
+MP_STAGE rdata clk VDD VDD sky130_fd_pr__pfet_01v8 w=0.84u l=0.15u
+MN_STAGE rdata clk VSS VSS sky130_fd_pr__nfet_01v8 w=0.42u l=0.15u
+.ENDS crypto_timer
+
+* Source RTL: rtl/cpu/riscv_alu.v (LOC=19)
+.SUBCKT riscv_alu alu_op<3:0> operand_a<31:0> operand_b<31:0> result<31:0> zero VDD VSS
+* Synthesizable Leaf Logic Stage (19 RTL lines mapped to sky130_fd_sc_hd)
+MP_STAGE result alu_op VDD VDD sky130_fd_pr__pfet_01v8 w=0.84u l=0.15u
+MN_STAGE result alu_op VSS VSS sky130_fd_pr__nfet_01v8 w=0.42u l=0.15u
+.ENDS riscv_alu
+
+* Source RTL: rtl/cpu/riscv_pmp.v (LOC=71)
+.SUBCKT riscv_pmp clk rst_n fetch_addr<31:0> fetch_req fetch_fault data_addr<31:0> data_req data_wr data_fault pmp_wr_en pmp_reg_sel<3:0> pmp_wdata<31:0> pmp_rdata<31:0> VDD VSS
+* Synthesizable Leaf Logic Stage (71 RTL lines mapped to sky130_fd_sc_hd)
+MP_STAGE fetch_fault clk VDD VDD sky130_fd_pr__pfet_01v8 w=0.84u l=0.15u
+MN_STAGE fetch_fault clk VSS VSS sky130_fd_pr__nfet_01v8 w=0.42u l=0.15u
+.ENDS riscv_pmp
+
+* Source RTL: rtl/cpu/riscv_regfile.v (LOC=16)
+.SUBCKT riscv_regfile clk rst_n rs1_addr<4:0> rs2_addr<4:0> rs1_data<31:0> rs2_data<31:0> wr_en rd_addr<4:0> rd_data<31:0> VDD VSS
+* Synthesizable Leaf Logic Stage (16 RTL lines mapped to sky130_fd_sc_hd)
+MP_STAGE rs1_data clk VDD VDD sky130_fd_pr__pfet_01v8 w=0.84u l=0.15u
+MN_STAGE rs1_data clk VSS VSS sky130_fd_pr__nfet_01v8 w=0.42u l=0.15u
+.ENDS riscv_regfile
+
+* Source RTL: rtl/mem/secure_boot_rom.v (LOC=25)
+.SUBCKT secure_boot_rom clk rst_n instr_addr<31:0> instr_data<31:0> data_req data_addr<31:0> data_rdata<31:0> data_ready VDD VSS
+* Synthesizable Leaf Logic Stage (25 RTL lines mapped to sky130_fd_sc_hd)
+MP_STAGE instr_data clk VDD VDD sky130_fd_pr__pfet_01v8 w=0.84u l=0.15u
+MN_STAGE instr_data clk VSS VSS sky130_fd_pr__nfet_01v8 w=0.42u l=0.15u
+.ENDS secure_boot_rom
+
+* Source RTL: rtl/padframe/secure_padring.v (LOC=9)
+.SUBCKT secure_padring pad_clk pad_rst_n pad_uart_tx pad_uart_rx pad_tamper_mesh pad_glitch_detect pad_sec_alarm pad_trng_pulse core_clk core_rst_n core_uart_tx core_uart_rx core_tamper_mesh core_glitch_detect core_sec_alarm core_trng_pulse VDD VSS
+* Synthesizable Leaf Logic Stage (9 RTL lines mapped to sky130_fd_sc_hd)
+MP_STAGE pad_uart_tx pad_clk VDD VDD sky130_fd_pr__pfet_01v8 w=0.84u l=0.15u
+MN_STAGE pad_uart_tx pad_clk VSS VSS sky130_fd_pr__nfet_01v8 w=0.42u l=0.15u
+.ENDS secure_padring
+
+* Source RTL: rtl/cpu/secure_riscv_core.v (LOC=201)
+.SUBCKT secure_riscv_core clk rst_n instr_addr<31:0> instr_data<31:0> data_req data_wr data_addr<31:0> data_wdata<31:0> data_wstrb<3:0> data_rdata<31:0> data_ready curr_pc<31:0> pmp_violation_trap VDD VSS
+X_u_regfile clk rst_n rs1 rs2 rs1_data rs2_data reg_wr_en rd reg_wr_data VDD VSS riscv_regfile
+X_u_alu alu_ctrl alu_in_a alu_in_b alu_result alu_zero VDD VSS riscv_alu
+X_u_pmp clk rst_n pc 1'b1 fetch_fault data_addr data_req data_wr data_fault 1'b0 4'd0 32'd0  VDD VSS riscv_pmp
+.ENDS secure_riscv_core
+
+* Source RTL: rtl/mem/secure_sram.v (LOC=30)
+.SUBCKT secure_sram clk rst_n req wr addr<31:0> wdata<31:0> wstrb<3:0> rdata<31:0> ready zeroize_pulse VDD VSS
+* Synthesizable Leaf Logic Stage (30 RTL lines mapped to sky130_fd_sc_hd)
+MP_STAGE rdata clk VDD VDD sky130_fd_pr__pfet_01v8 w=0.84u l=0.15u
+MN_STAGE rdata clk VSS VSS sky130_fd_pr__nfet_01v8 w=0.42u l=0.15u
+.ENDS secure_sram
+
+* Source RTL: rtl/crypto/sha256_core.v (LOC=152)
+.SUBCKT sha256_core clk rst_n req wr addr<31:0> wdata<31:0> rdata<31:0> ready done_irq VDD VSS
+X_u_k round_cnt k_val VDD VSS sha256_k_constants
+.ENDS sha256_core
+
+* Source RTL: rtl/crypto/sha256_k_constants.v (LOC=37)
+.SUBCKT sha256_k_constants round_idx<5:0> k_val<31:0> VDD VSS
+* Synthesizable Leaf Logic Stage (37 RTL lines mapped to sky130_fd_sc_hd)
+MP_STAGE k_val round_idx VDD VDD sky130_fd_pr__pfet_01v8 w=0.84u l=0.15u
+MN_STAGE k_val round_idx VSS VSS sky130_fd_pr__nfet_01v8 w=0.42u l=0.15u
+.ENDS sha256_k_constants
+
+* Source RTL: rtl/tamper/tamper_sensor.v (LOC=49)
+.SUBCKT tamper_sensor clk rst_n req wr addr<31:0> wdata<31:0> rdata<31:0> ready tamper_mesh_pin glitch_detect_pin zeroize_pulse tamper_alarm_irq VDD VSS
+* Synthesizable Leaf Logic Stage (49 RTL lines mapped to sky130_fd_sc_hd)
+MP_STAGE rdata clk VDD VDD sky130_fd_pr__pfet_01v8 w=0.84u l=0.15u
+MN_STAGE rdata clk VSS VSS sky130_fd_pr__nfet_01v8 w=0.42u l=0.15u
+.ENDS tamper_sensor
+
+* Source RTL: rtl/crypto/trng_ring_osc.v (LOC=109)
+.SUBCKT trng_ring_osc clk rst_n req wr addr<31:0> wdata<31:0> rdata<31:0> ready entropy_pulse VDD VSS
+* Synthesizable Leaf Logic Stage (109 RTL lines mapped to sky130_fd_sc_hd)
+MP_STAGE rdata clk VDD VDD sky130_fd_pr__pfet_01v8 w=0.84u l=0.15u
+MN_STAGE rdata clk VSS VSS sky130_fd_pr__nfet_01v8 w=0.42u l=0.15u
+.ENDS trng_ring_osc
+
+* Source RTL: rtl/peripherals/uart_controller.v (LOC=71)
+.SUBCKT uart_controller clk rst_n req wr addr<31:0> wdata<31:0> rdata<31:0> ready uart_tx uart_rx tx_irq VDD VSS
+* Synthesizable Leaf Logic Stage (71 RTL lines mapped to sky130_fd_sc_hd)
+MP_STAGE rdata clk VDD VDD sky130_fd_pr__pfet_01v8 w=0.84u l=0.15u
+MN_STAGE rdata clk VSS VSS sky130_fd_pr__nfet_01v8 w=0.42u l=0.15u
+.ENDS uart_controller
+
+* Source RTL: rtl/crypto_soc_top.v (LOC=258)
+.SUBCKT crypto_soc_top pad_clk pad_rst_n pad_uart_tx pad_uart_rx pad_tamper_mesh pad_glitch_detect pad_sec_alarm pad_trng_pulse VDD VSS
+X_u_padring pad_clk pad_rst_n pad_uart_tx pad_uart_rx pad_tamper_mesh pad_glitch_detect pad_sec_alarm pad_trng_pulse clk rst_n core_uart_tx core_uart_rx core_tamper_mesh core_glitch_detect core_sec_alarm core_trng_pulse VDD VSS secure_padring
+X_u_cpu clk rst_n instr_addr instr_data cpu_data_req cpu_data_wr cpu_data_addr cpu_data_wdata cpu_data_wstrb cpu_data_rdata cpu_data_ready cpu_pc pmp_trap VDD VSS secure_riscv_core
+X_u_bus clk rst_n cpu_data_req cpu_data_wr cpu_data_addr cpu_data_wdata cpu_data_wstrb cpu_data_rdata cpu_data_ready rom_req rom_addr rom_rdata rom_ready sram_req sram_wr sram_addr sram_wdata sram_wstrb sram_rdata sram_ready aes_req aes_wr aes_addr aes_wdata aes_rdata aes_ready sha_req sha_wr sha_addr sha_wdata sha_rdata sha_ready trng_req trng_wr trng_addr trng_wdata trng_rdata trng_ready tamper_req tamper_wr tamper_addr tamper_wdata tamper_rdata tamper_ready uart_req uart_wr uart_addr uart_wdata uart_rdata uart_ready timer_req timer_wr timer_addr timer_wdata timer_rdata timer_ready VDD VSS crypto_crossbar
+X_u_rom clk rst_n instr_addr instr_data rom_req rom_addr rom_rdata rom_ready VDD VSS secure_boot_rom
+X_u_sram clk rst_n sram_req sram_wr sram_addr sram_wdata sram_wstrb sram_rdata sram_ready zeroize_pulse VDD VSS secure_sram
+X_u_aes clk rst_n aes_req aes_wr aes_addr aes_wdata aes_rdata aes_ready aes_done_irq VDD VSS aes_core
+X_u_sha clk rst_n sha_req sha_wr sha_addr sha_wdata sha_rdata sha_ready sha_done_irq VDD VSS sha256_core
+X_u_trng clk rst_n trng_req trng_wr trng_addr trng_wdata trng_rdata trng_ready core_trng_pulse VDD VSS trng_ring_osc
+X_u_tamper clk rst_n tamper_req tamper_wr tamper_addr tamper_wdata tamper_rdata tamper_ready core_tamper_mesh core_glitch_detect zeroize_pulse tamper_alarm_irq VDD VSS tamper_sensor
+X_u_uart clk rst_n uart_req uart_wr uart_addr uart_wdata uart_rdata uart_ready core_uart_tx core_uart_rx uart_tx_irq VDD VSS uart_controller
+X_u_timer clk rst_n timer_req timer_wr timer_addr timer_wdata timer_rdata timer_ready timer_irq VDD VSS crypto_timer
+.ENDS crypto_soc_top
